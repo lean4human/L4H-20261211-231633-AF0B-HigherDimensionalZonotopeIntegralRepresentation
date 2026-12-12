@@ -24,6 +24,30 @@
           "value": "平面定理用沿生成线段的整数步长表示每个格点。原问题检验这个结论对未加倍带状多胞体的推广范围。反例表明，即使纳入半径范围内全部本原方向，整数表示仍可能失败。"
         }
       },
+      "review": {
+        "boundary_cases": "The statement includes dimension three, radius one, directions of maximal allowed norm, and both endpoints of each coefficient interval. The first-positive-coordinate test excludes the zero direction.",
+        "correspondence": {
+          "conclusion": "The point has an integer coefficient along every specified direction, each between zero and the multiplicity, and their weighted sum recovers that point.",
+          "correspondence": "The finite grid translates to the integer radius box. The filter imposes orientation and primitivity, and real and integer sums use the same selected directions and multiplicities.",
+          "definitions": "Equation Three defines the zonotope as a real Minkowski sum over opposite pairs of primitive lattice directions in the radius bound, with floor multiplicities.",
+          "hypotheses": "Take any integer dimension at least three, any positive integer radius and any lattice point belonging to the real zonotope.",
+          "reviewer": "site-review-y5a-IvhrsdBaChi-hk1OFwZvR4673DAAAF-DlSXIu9c",
+          "scope": "Equation Three and the planar representation theorem fix the meaning of the independent higher-dimensional question. The preceding bounds in dimension three illustrate that question’s setting.",
+          "source_statement": "In the last paragraph of Section Seven, subsection Two, Mehrdad asks whether the undoubled construction has the integral representation property in higher dimensions."
+        },
+        "dependencies": "The standalone Lean target imports Mathlib and uses finite sums, finite suprema and ordinary arithmetic. Its source interpretation uses Equation Three and Theorem Five dot Two.",
+        "domains": "The dimension and radius use natural numbers with their lower bounds. Points and output coefficients are integral, and input coefficients for membership are real.",
+        "evidence": {
+          "audit_sha256": "7bac0c8b916375557c258c07fa0e76f6a8effec3d520d9607e8a313ea64c8bdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acb657831895cfbfb5d86349197b7bf343354caa719cc883f21dfbe338a9d58a"
+        },
+        "nonvacuity": "Every permitted radius and dimension allow all coordinate unit vectors, and the origin has the all-zero real and integer witnesses.",
+        "preparer": "site-publication-d571a22ac27feca218493a2221baf9000d5c7b11",
+        "reviewer": "site-review-y5a-IvhrsdBaChi-hk1OFwZvR4673DAAAF-DlSXIu9c",
+        "source_sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2",
+        "target_digest": "36759944df4e14ecbd29b95af642d224a87d44e444a89f386bbd1a09849d6ce8"
+      },
       "source": {
         "authors": [
           "Navid Mehrdad"
@@ -34,7 +58,7 @@
         "revision": "d571a22ac27feca218493a2221baf9000d5c7b11",
         "sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36759944df4e14ecbd29b95af642d224a87d44e444a89f386bbd1a09849d6ce8"
     }
   }

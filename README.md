@@ -13,7 +13,7 @@ Mehrdad asks whether, for every $m\ge 3$, every $n\ge 1$, and every $p\in H_n^{(
 $$
 p=\sum_{d\in D_{m,n}}c_d d,\qquad c_d\in\{0,1,\ldots,k_d\}\quad(d\in D_{m,n}).
 $$
-The formal target is the negative answer to this uniform question. Prove that there exist a dimension $m\ge 3$, a radius $n\ge 1$, and a lattice point $p$ in $H_n^{(m)}$ that admits no such integral representation.
+The formal target is the assertion that the stated integral representation exists for every allowed dimension, radius, and lattice point.
 
 ## Source or original work
 
@@ -22,6 +22,31 @@ Navid Mehrdad, Minimum cores in lattice graphs: zonotope structure and quartic g
 ## Definitions and assumptions
 
 The dimension is an integer $m\ge 3$, and the radius is an integer $n\ge 1$. Replacing a representative $d$ by $-d$ translates the segment by the lattice vector $-k_d d$ and transports the coefficient by $c_d\mapsto k_d-c_d$. Thus the question is invariant under the choice of representatives.
+
+## Source attribution
+
+Authors: Navid Mehrdad
+
+Location: Section Seven, subsection Two, page seventeen, final paragraph on integral representation in higher dimensions.
+
+Navid Mehrdad posed the higher-dimensional question in the final paragraph of Section Seven, subsection Two. Theorem Five dot Two in the same paper proves the bounded integral representation in the plane.
+
+Previous manuscript commit: `f7dcc4c940af1e0790239ea9f71a4b85fea5ef2a`
+
+## 中文题面
+
+设 $m\ge 3$、$n\ge 1$ 为整数。对所有满足 $0<\lVert d\rVert_\infty\le n$ 的本原格向量 $d\in\mathbb Z^m$，从每对 $\{d,-d\}$ 中取首个非零坐标为正的代表元，组成 $D_{m,n}$。这里 $\lVert d\rVert_\infty=\max_{1\le i\le m}|d_i|$，本原指 $\gcd(|d_1|,\ldots,|d_m|)=1$。定义
+$$
+k_d=\left\lfloor\frac{n}{\lVert d\rVert_\infty}\right\rfloor,\qquad
+H_n^{(m)}=\sum_{d\in D_{m,n}}[0,k_d d],
+$$
+其中求和指实线段的闵可夫斯基和。因此，$p\in H_n^{(m)}$ 意味着 $p=\sum_{d\in D_{m,n}}t_d d$，且实系数满足 $0\le t_d\le k_d$。
+
+Mehrdad 问，对每个 $m\ge 3$、每个 $n\ge 1$ 及每个 $p\in H_n^{(m)}\cap\mathbb Z^m$，是否都有表示
+$$
+p=\sum_{d\in D_{m,n}}c_d d,\qquad c_d\in\{0,1,\ldots,k_d\}\quad(d\in D_{m,n}).
+$$
+形式化目标是上述全称断言，即在所述范围内，每个维数、每个半径下的每个格点都有这样的整数表示。
 
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 

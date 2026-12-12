@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For integers $m\\ge 3$ and $n\\ge 1$, let $D_{m,n}$ contain one representative of each pair $\\{d,-d\\}$ of primitive lattice vectors $d\\in\\mathbb Z^m$ with $0<\\lVert d\\rVert_\\infty\\le n$. Take the representative whose first nonzero coordinate is positive. Here $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$, and primitive means $\\gcd(|d_1|,\\ldots,|d_m|)=1$. Set\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\nwhere the sum is the Minkowski sum of real segments. Thus $p\\in H_n^{(m)}$ means that $p=\\sum_{d\\in D_{m,n}}t_d d$ with real coefficients $0\\le t_d\\le k_d$.\n\nMehrdad asks whether, for every $m\\ge 3$, every $n\\ge 1$, and every $p\\in H_n^{(m)}\\cap\\mathbb Z^m$, the point $p$ admits a representation\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\nThe formal target is the negative answer to this uniform question. Prove that there exist a dimension $m\\ge 3$, a radius $n\\ge 1$, and a lattice point $p$ in $H_n^{(m)}$ that admits no such integral representation.",
+          "statement": "For integers $m\\ge 3$ and $n\\ge 1$, let $D_{m,n}$ contain one representative of each pair $\\{d,-d\\}$ of primitive lattice vectors $d\\in\\mathbb Z^m$ with $0<\\lVert d\\rVert_\\infty\\le n$. Take the representative whose first nonzero coordinate is positive. Here $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$, and primitive means $\\gcd(|d_1|,\\ldots,|d_m|)=1$. Set\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\nwhere the sum is the Minkowski sum of real segments. Thus $p\\in H_n^{(m)}$ means that $p=\\sum_{d\\in D_{m,n}}t_d d$ with real coefficients $0\\le t_d\\le k_d$.\n\nMehrdad asks whether, for every $m\\ge 3$, every $n\\ge 1$, and every $p\\in H_n^{(m)}\\cap\\mathbb Z^m$, the point $p$ admits a representation\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\nThe formal target is the assertion that the stated integral representation exists for every allowed dimension, radius, and lattice point.",
           "title": "Integral generator representation in higher-dimensional lattice zonotopes",
           "value": "The planar theorem represents every lattice point using integer steps along the generating segments. The question tests how far that theorem extends for the undoubled zonotope. A counterexample identifies an obstruction even when every primitive direction in the radius bound is included."
         },
         "zh": {
-          "statement": "设 $m\\ge 3$、$n\\ge 1$ 为整数。对所有满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的本原格向量 $d\\in\\mathbb Z^m$，从每对 $\\{d,-d\\}$ 中取首个非零坐标为正的代表元，组成 $D_{m,n}$。这里 $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$，本原指 $\\gcd(|d_1|,\\ldots,|d_m|)=1$。定义\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\n其中求和指实线段的闵可夫斯基和。因此，$p\\in H_n^{(m)}$ 意味着 $p=\\sum_{d\\in D_{m,n}}t_d d$，且实系数满足 $0\\le t_d\\le k_d$。\n\nMehrdad 问，对每个 $m\\ge 3$、每个 $n\\ge 1$ 及每个 $p\\in H_n^{(m)}\\cap\\mathbb Z^m$，是否都有表示\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\n形式化目标是证明这一全称断言的否定。证明存在维数 $m\\ge 3$、半径 $n\\ge 1$ 和 $H_n^{(m)}$ 中的格点 $p$，使其没有上述整数表示。",
+          "statement": "设 $m\\ge 3$、$n\\ge 1$ 为整数。对所有满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的本原格向量 $d\\in\\mathbb Z^m$，从每对 $\\{d,-d\\}$ 中取首个非零坐标为正的代表元，组成 $D_{m,n}$。这里 $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$，本原指 $\\gcd(|d_1|,\\ldots,|d_m|)=1$。定义\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\n其中求和指实线段的闵可夫斯基和。因此，$p\\in H_n^{(m)}$ 意味着 $p=\\sum_{d\\in D_{m,n}}t_d d$，且实系数满足 $0\\le t_d\\le k_d$。\n\nMehrdad 问，对每个 $m\\ge 3$、每个 $n\\ge 1$ 及每个 $p\\in H_n^{(m)}\\cap\\mathbb Z^m$，是否都有表示\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\n形式化目标是上述全称断言，即在所述范围内，每个维数、每个半径下的每个格点都有这样的整数表示。",
           "title": "高维格带状多胞体的生成元整数表示",
           "value": "平面定理用沿生成线段的整数步长表示每个格点。原问题检验这个结论对未加倍带状多胞体的推广范围。反例表明，即使纳入半径范围内全部本原方向，整数表示仍可能失败。"
         }
@@ -31,11 +31,11 @@
         "locator": "Section Seven, subsection Two, page seventeen, final paragraph on integral representation in higher dimensions.",
         "path": "README.md",
         "prior_credit": "Navid Mehrdad posed the higher-dimensional question in the final paragraph of Section Seven, subsection Two. Theorem Five dot Two in the same paper proves the bounded integral representation in the plane.",
-        "revision": "f7dcc4c940af1e0790239ea9f71a4b85fea5ef2a",
-        "sha256": "077d534bef4280a924ed6ee3b02bf78753b9b126e59518056c26b9f3c1ef5278"
+        "revision": "d571a22ac27feca218493a2221baf9000d5c7b11",
+        "sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2"
       },
       "state": "preparing",
-      "target_digest": "6e5911bd75a603adc1576c22df07041bbb826b9fca3df096e860a68359c85b8c"
+      "target_digest": "36759944df4e14ecbd29b95af642d224a87d44e444a89f386bbd1a09849d6ce8"
     }
   }
 }

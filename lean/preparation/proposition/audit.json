@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three and radius one are included. The planar theorem handles dimension two.",
+      "clause": "parameter-domains",
+      "conclusion": "The grid has one coordinate for each dimension and two times the radius plus one choices per coordinate.",
+      "definitions": "Natural numbers with these lower bounds represent exactly the allowed integer parameter values.",
+      "dependencies": "The target uses natural numbers and finite coordinate indices from the imported Mathlib environment.",
+      "hypotheses": "The two lower bounds restrict the parameters before the finite coordinate grid is formed.",
+      "nonvacuity": "The least permitted dimension and radius provide an instance of both parameter assumptions.",
+      "quantifiers": "The outer binders range over every integer dimension at least three and every positive integer radius.",
+      "scope_and_credit": "Mehrdad defines the dimension and radius in Section One and asks for the higher-dimensional extension in Section Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector fails the sign test. A primitive vector whose norm equals the radius remains eligible.",
+      "clause": "primitive-directions",
+      "conclusion": "The filter keeps exactly one direction from each opposite pair of nonzero primitive vectors in the prescribed norm bound.",
+      "definitions": "Subtracting the radius from each index gives the closed integer box. The natural absolute values give the sup norm.",
+      "dependencies": "The finite index and finite sup encode the radius box and norm using ordinary integer coordinates.",
+      "hypotheses": "The first-nonzero-coordinate test gives a positive representative. Excluding every common integer divisor above one is equivalent to primitivity.",
+      "nonvacuity": "A coordinate unit vector in each axis passes the filter for every permitted dimension and radius.",
+      "quantifiers": "The finite grid ranges over every integer vector in the radius box and the filter acts on each such vector.",
+      "scope_and_credit": "The directions come from Mehrdad’s Equation Three. The manuscript specifies the representative convention used for formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient involution swaps the two endpoints and preserves membership in both closed coefficient ranges.",
+      "clause": "representative-convention",
+      "conclusion": "The lattice translation and coefficient involution carry the membership and representability conditions to the other sign convention.",
+      "definitions": "Reversing a generator replaces its segment by the same segment translated by minus its full endpoint vector.",
+      "dependencies": "The sign-invariance argument uses the segment definitions and elementary integer translation. Lean fixes the convention through the direction filter.",
+      "hypotheses": "Opposite directions have the same norm and multiplicity. Reversal sends each allowed real or integral coefficient to its multiplicity minus that coefficient.",
+      "nonvacuity": "Changing signs gives a bijection on lattice points and transports every available real or integral witness.",
+      "quantifiers": "The representative rule applies independently to every pair of opposite primitive directions within the radius.",
+      "scope_and_credit": "Mehrdad observes the lattice translation after Equation Three and uses segment reversal in the proof of the planar theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A retained direction has positive norm through the radius. The division is therefore by a positive number and the interval includes both endpoints.",
+      "clause": "undoubled-real-membership",
+      "conclusion": "The bounded real coordinates are equivalent to membership in the Minkowski sum of the specified undoubled segments.",
+      "definitions": "The natural quotient gives the floor multiplicity. Each real coefficient ranges over its corresponding closed undoubled segment.",
+      "dependencies": "Real casts of the integer coordinates and natural multiplicities are used in the finite coordinate sums.",
+      "hypotheses": "Membership requires both bounds on every real coefficient and the coordinate equality at every index.",
+      "nonvacuity": "Setting all real coefficients to zero witnesses that the origin belongs to the zonotope at every allowed radius and dimension.",
+      "quantifiers": "Each lattice point is tested for existence of a real coefficient family on the finite direction set.",
+      "scope_and_credit": "Equation Three supplies the segment lengths and the paragraph after the planar corollary explains the real-coordinate interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and full multiplicity are permitted. A coefficient for a direction with multiplicity one may be either endpoint.",
+      "clause": "bounded-integer-representation",
+      "conclusion": "The finite weighted sum equals the original lattice point at every coordinate, with integral coefficients within their individual bounds.",
+      "definitions": "Integer coefficients between zero and the natural multiplicity encode the discrete coefficient set in the manuscript.",
+      "dependencies": "The conclusion uses integer multiplication and finite sums with the direction set already defined in the target.",
+      "hypotheses": "The integer conclusion uses the same point, direction set and multiplicities as the real membership premise.",
+      "nonvacuity": "The origin admits the all-zero integer family and the condition asks for a representation of every other allowed lattice point as well.",
+      "quantifiers": "For each lattice point meeting the real membership premise, the conclusion asks for a single integer coefficient family.",
+      "scope_and_credit": "Theorem Five dot Two provides the coefficient form in dimension two. Mehrdad’s final question asks for its higher-dimensional extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension three is included as the first higher dimension. The two-dimensional baseline has its own theorem in the paper.",
+      "clause": "universal-assertion",
+      "conclusion": "The implication asserts the existence of a bounded integer decomposition for every lattice point satisfying the premise.",
+      "definitions": "The point has integer coordinates and a real decomposition expresses membership in the undoubled zonotope.",
+      "dependencies": "All definitions and quantifiers are in the frozen target. Establishing the assertion or its negation is a separate proof obligation.",
+      "hypotheses": "The dimensional and radial bounds precede the pointwise hypothesis of an existing bounded real decomposition.",
+      "nonvacuity": "There is a genuine membership premise at every permitted pair of parameters, witnessed at least by the origin.",
+      "quantifiers": "The proposition universally binds dimension, positive radius and lattice point before the real membership implication.",
+      "scope_and_credit": "The scope is the final higher-dimensional question in Mehrdad’s Section Seven, where the dimension-three estimates illustrate the background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acb657831895cfbfb5d86349197b7bf343354caa719cc883f21dfbe338a9d58a",
+  "repository": "lean4human/L4H-20261211-231633-AF0B-HigherDimensionalZonotopeIntegralRepresentation",
+  "reviewer_operation": "site-review-y5a-IvhrsdBaChi-hk1OFwZvR4673DAAAF-DlSXIu9c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final question on page seventeen is read with Equation Three on page two and Theorem Five dot Two on page nine. The clauses account for the dimension and radius, the primitive directions and sign convention, all real membership conditions, the integer bounds and coordinate sum, and the universal direction of the frozen assertion.",
+  "source_digest": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2",
+  "target_id": "proposition"
+}

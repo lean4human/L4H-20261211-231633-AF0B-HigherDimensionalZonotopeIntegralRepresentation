@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $m\\ge 3$ and $n\\ge 1$, let $D_{m,n}$ contain one representative of each pair $\\{d,-d\\}$ of primitive lattice vectors $d\\in\\mathbb Z^m$ with $0<\\lVert d\\rVert_\\infty\\le n$. Take the representative whose first nonzero coordinate is positive. Here $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$, and primitive means $\\gcd(|d_1|,\\ldots,|d_m|)=1$. Set",
+      "id": "parameter-domains",
+      "lean_fragment": "    ∀ m : ℕ, 3 ≤ m →\n    ∀ n : ℕ, 1 ≤ n →\n      let Grid := Fin m → Fin (2 * n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $m\\ge 3$ and $n\\ge 1$, let $D_{m,n}$ contain one representative of each pair $\\{d,-d\\}$ of primitive lattice vectors $d\\in\\mathbb Z^m$ with $0<\\lVert d\\rVert_\\infty\\le n$. Take the representative whose first nonzero coordinate is positive. Here $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$, and primitive means $\\gcd(|d_1|,\\ldots,|d_m|)=1$. Set",
+      "id": "primitive-directions",
+      "lean_fragment": "      let Grid := Fin m → Fin (2 * n + 1)\n      let coordinate (a : Grid) (i : Fin m) : ℤ :=\n        ((a i).val : ℤ) - (n : ℤ)\n      let norm (a : Grid) : ℕ :=\n        Finset.univ.sup (fun i : Fin m => (coordinate a i).natAbs)\n      let directions : Finset Grid :=\n        Finset.univ.filter fun a =>\n          (∃ i : Fin m, 0 < coordinate a i ∧\n            ∀ j : Fin m, j < i → coordinate a j = 0) ∧\n          (∀ q : ℕ, 2 ≤ q → ∃ i : Fin m, ¬ ((q : ℤ) ∣ coordinate a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dimension is an integer $m\\ge 3$, and the radius is an integer $n\\ge 1$. Replacing a representative $d$ by $-d$ translates the segment by the lattice vector $-k_d d$ and transports the coefficient by $c_d\\mapsto k_d-c_d$. Thus the question is invariant under the choice of representatives.",
+      "id": "representative-convention",
+      "lean_fragment": "      let directions : Finset Grid :=\n        Finset.univ.filter fun a =>\n          (∃ i : Fin m, 0 < coordinate a i ∧\n            ∀ j : Fin m, j < i → coordinate a j = 0) ∧\n          (∀ q : ℕ, 2 ≤ q → ∃ i : Fin m, ¬ ((q : ℤ) ∣ coordinate a i))\n      let multiplicity (a : Grid) : ℕ := n / norm a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\nwhere the sum is the Minkowski sum of real segments. Thus $p\\in H_n^{(m)}$ means that $p=\\sum_{d\\in D_{m,n}}t_d d$ with real coefficients $0\\le t_d\\le k_d$.",
+      "id": "undoubled-real-membership",
+      "lean_fragment": "      let multiplicity (a : Grid) : ℕ := n / norm a\n      ∀ p : Fin m → ℤ,\n        (∃ t : Grid → ℝ,\n          (∀ a ∈ directions, 0 ≤ t a ∧ t a ≤ (multiplicity a : ℝ)) ∧\n          (∀ i : Fin m, (p i : ℝ) =\n            ∑ a ∈ directions, t a * (coordinate a i : ℝ))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mehrdad asks whether, for every $m\\ge 3$, every $n\\ge 1$, and every $p\\in H_n^{(m)}\\cap\\mathbb Z^m$, the point $p$ admits a representation\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$",
+      "id": "bounded-integer-representation",
+      "lean_fragment": "        ∃ c : Grid → ℤ,\n          (∀ a ∈ directions, 0 ≤ c a ∧ c a ≤ (multiplicity a : ℤ)) ∧\n          (∀ i : Fin m, p i = ∑ a ∈ directions, c a * coordinate a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mehrdad asks whether, for every $m\\ge 3$, every $n\\ge 1$, and every $p\\in H_n^{(m)}\\cap\\mathbb Z^m$, the point $p$ admits a representation\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\nThe formal target is the assertion that the stated integral representation exists for every allowed dimension, radius, and lattice point.",
+      "id": "universal-assertion",
+      "lean_fragment": "    ∀ m : ℕ, 3 ≤ m →\n    ∀ n : ℕ, 1 ≤ n →\n      let Grid := Fin m → Fin (2 * n + 1)\n      let coordinate (a : Grid) (i : Fin m) : ℤ :=\n        ((a i).val : ℤ) - (n : ℤ)\n      let norm (a : Grid) : ℕ :=\n        Finset.univ.sup (fun i : Fin m => (coordinate a i).natAbs)\n      let directions : Finset Grid :=\n        Finset.univ.filter fun a =>\n          (∃ i : Fin m, 0 < coordinate a i ∧\n            ∀ j : Fin m, j < i → coordinate a j = 0) ∧\n          (∀ q : ℕ, 2 ≤ q → ∃ i : Fin m, ¬ ((q : ℤ) ∣ coordinate a i))\n      let multiplicity (a : Grid) : ℕ := n / norm a\n      ∀ p : Fin m → ℤ,\n        (∃ t : Grid → ℝ,\n          (∀ a ∈ directions, 0 ≤ t a ∧ t a ≤ (multiplicity a : ℝ)) ∧\n          (∀ i : Fin m, (p i : ℝ) =\n            ∑ a ∈ directions, t a * (coordinate a i : ℝ))) →\n        ∃ c : Grid → ℤ,\n          (∀ a ∈ directions, 0 ≤ c a ∧ c a ≤ (multiplicity a : ℤ)) ∧\n          (∀ i : Fin m, p i = ∑ a ∈ directions, c a * coordinate a i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d571a22ac27feca218493a2221baf9000d5c7b11",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement spells out the primitive directions, real membership, and the bounds that constrain each integer coefficient in a representation.",
+      "credit": "Navid Mehrdad posed the higher-dimensional question and proved the planar integral representation theorem in the same preprint.",
+      "motivation": "The planar theorem represents each lattice point by integer steps along the specified generators. The higher-dimensional question asks whether that property persists for the undoubled zonotope at every positive radius.",
+      "statement": "For integers $m\\ge 3$ and $n\\ge 1$, let $D_{m,n}$ contain one representative of each pair $\\{d,-d\\}$ of primitive lattice vectors $d\\in\\mathbb Z^m$ with $0<\\lVert d\\rVert_\\infty\\le n$. Take the representative whose first nonzero coordinate is positive. Here $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$, and primitive means $\\gcd(|d_1|,\\ldots,|d_m|)=1$. Set\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\nwhere the sum is the Minkowski sum of real segments. Thus $p\\in H_n^{(m)}$ means that $p=\\sum_{d\\in D_{m,n}}t_d d$ with real coefficients $0\\le t_d\\le k_d$.\n\nMehrdad asks whether, for every $m\\ge 3$, every $n\\ge 1$, and every $p\\in H_n^{(m)}\\cap\\mathbb Z^m$, the point $p$ admits a representation\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\nThe formal target is the assertion that the stated integral representation exists for every allowed dimension, radius, and lattice point.",
+      "title": "Integral generator representation in higher-dimensional lattice zonotopes"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了本原方向的选取、由实系数表达的格点成员关系，以及整数表示中每个系数的取值范围。",
+      "credit": "Navid Mehrdad 在同一篇预印本中证明了平面整数表示定理，并提出高维推广问题。",
+      "motivation": "平面定理把每个格点表示成沿指定生成元的整数步长之和。高维问题询问未加倍带状多胞体在每个正半径下是否仍具有这一性质。",
+      "statement": "设 $m\\ge 3$、$n\\ge 1$ 为整数。对所有满足 $0<\\lVert d\\rVert_\\infty\\le n$ 的本原格向量 $d\\in\\mathbb Z^m$，从每对 $\\{d,-d\\}$ 中取首个非零坐标为正的代表元，组成 $D_{m,n}$。这里 $\\lVert d\\rVert_\\infty=\\max_{1\\le i\\le m}|d_i|$，本原指 $\\gcd(|d_1|,\\ldots,|d_m|)=1$。定义\n$$\nk_d=\\left\\lfloor\\frac{n}{\\lVert d\\rVert_\\infty}\\right\\rfloor,\\qquad\nH_n^{(m)}=\\sum_{d\\in D_{m,n}}[0,k_d d],\n$$\n其中求和指实线段的闵可夫斯基和。因此，$p\\in H_n^{(m)}$ 意味着 $p=\\sum_{d\\in D_{m,n}}t_d d$，且实系数满足 $0\\le t_d\\le k_d$。\n\nMehrdad 问，对每个 $m\\ge 3$、每个 $n\\ge 1$ 及每个 $p\\in H_n^{(m)}\\cap\\mathbb Z^m$，是否都有表示\n$$\np=\\sum_{d\\in D_{m,n}}c_d d,\\qquad c_d\\in\\{0,1,\\ldots,k_d\\}\\quad(d\\in D_{m,n}).\n$$\n形式化目标是上述全称断言，即在所述范围内，每个维数、每个半径下的每个格点都有这样的整数表示。",
+      "title": "高维格带状多胞体的生成元整数表示"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231633-AF0B-HigherDimensionalZonotopeIntegralRepresentation",
+  "review_scope": {
+    "boundary_cases": "The statement includes dimension three, radius one, directions of maximal allowed norm, and both endpoints of each coefficient interval. The first-positive-coordinate test excludes the zero direction.",
+    "correspondence": {
+      "conclusion": "The point has an integer coefficient along every specified direction, each between zero and the multiplicity, and their weighted sum recovers that point.",
+      "correspondence": "The finite grid translates to the integer radius box. The filter imposes orientation and primitivity, and real and integer sums use the same selected directions and multiplicities.",
+      "definitions": "Equation Three defines the zonotope as a real Minkowski sum over opposite pairs of primitive lattice directions in the radius bound, with floor multiplicities.",
+      "hypotheses": "Take any integer dimension at least three, any positive integer radius and any lattice point belonging to the real zonotope.",
+      "reviewer": "site-review-y5a-IvhrsdBaChi-hk1OFwZvR4673DAAAF-DlSXIu9c",
+      "scope": "Equation Three and the planar representation theorem fix the meaning of the independent higher-dimensional question. The preceding bounds in dimension three illustrate that question’s setting.",
+      "source_statement": "In the last paragraph of Section Seven, subsection Two, Mehrdad asks whether the undoubled construction has the integral representation property in higher dimensions."
+    },
+    "dependencies": "The standalone Lean target imports Mathlib and uses finite sums, finite suprema and ordinary arithmetic. Its source interpretation uses Equation Three and Theorem Five dot Two.",
+    "domains": "The dimension and radius use natural numbers with their lower bounds. Points and output coefficients are integral, and input coefficients for membership are real.",
+    "nonvacuity": "Every permitted radius and dimension allow all coordinate unit vectors, and the origin has the all-zero real and integer witnesses.",
+    "preparer": "site-publication-d571a22ac27feca218493a2221baf9000d5c7b11",
+    "reviewer": "site-review-y5a-IvhrsdBaChi-hk1OFwZvR4673DAAAF-DlSXIu9c",
+    "source_sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2",
+    "target_digest": "36759944df4e14ecbd29b95af642d224a87d44e444a89f386bbd1a09849d6ce8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Navid Mehrdad"
+    ],
+    "locator": "Section Seven, subsection Two, page seventeen, final paragraph on integral representation in higher dimensions.",
+    "path": "README.md",
+    "prior_credit": "Navid Mehrdad posed the higher-dimensional question in the final paragraph of Section Seven, subsection Two. Theorem Five dot Two in the same paper proves the bounded integral representation in the plane.",
+    "revision": "d571a22ac27feca218493a2221baf9000d5c7b11",
+    "sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2"
+  },
+  "source_digest": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2",
+  "sources": {
+    "README.md": {
+      "sha256": "4aec59182c87577960748074affc1694390564b5710273a5a88ce84fa76740b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ m : ℕ, 3 ≤ m →\n    ∀ n : ℕ, 1 ≤ n →\n      let Grid := Fin m → Fin (2 * n + 1)\n      let coordinate (a : Grid) (i : Fin m) : ℤ :=\n        ((a i).val : ℤ) - (n : ℤ)\n      let norm (a : Grid) : ℕ :=\n        Finset.univ.sup (fun i : Fin m => (coordinate a i).natAbs)\n      let directions : Finset Grid :=\n        Finset.univ.filter fun a =>\n          (∃ i : Fin m, 0 < coordinate a i ∧\n            ∀ j : Fin m, j < i → coordinate a j = 0) ∧\n          (∀ q : ℕ, 2 ≤ q → ∃ i : Fin m, ¬ ((q : ℤ) ∣ coordinate a i))\n      let multiplicity (a : Grid) : ℕ := n / norm a\n      ∀ p : Fin m → ℤ,\n        (∃ t : Grid → ℝ,\n          (∀ a ∈ directions, 0 ≤ t a ∧ t a ≤ (multiplicity a : ℝ)) ∧\n          (∀ i : Fin m, (p i : ℝ) =\n            ∑ a ∈ directions, t a * (coordinate a i : ℝ))) →\n        ∃ c : Grid → ℤ,\n          (∀ a ∈ directions, 0 ≤ c a ∧ c a ≤ (multiplicity a : ℤ)) ∧\n          (∀ i : Fin m, p i = ∑ a ∈ directions, c a * coordinate a i)\n",
+    "state": "preparing",
+    "target_digest": "36759944df4e14ecbd29b95af642d224a87d44e444a89f386bbd1a09849d6ce8"
+  },
+  "target_id": "proposition"
+}
